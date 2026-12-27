@@ -854,7 +854,9 @@ for (const [id, down] of [["bThrow", () => (act.throw = true)], ["bCatch", () =>
   b.addEventListener("pointerdown", (e) => { e.preventDefault(); unlockAudio(); b.setPointerCapture(e.pointerId); b.classList.add("on"); down(); });
   for (const ev of ["pointerup", "pointercancel"]) b.addEventListener(ev, () => b.classList.remove("on"));
 }
-document.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+document.addEventListener("touchmove", (e) => {
+  if (!e.target.closest?.("#over .card")) e.preventDefault();
+}, { passive: false });
 
 // ── MAIN LOOP ───────────────────────────────────────────────────────────────────────
 let last = performance.now(), lastHb = 0, lastHud = 0;
